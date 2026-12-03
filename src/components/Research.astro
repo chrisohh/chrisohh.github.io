@@ -28,11 +28,12 @@ const journey = [
     <h2>Research</h2>
 
     <p class="research__intro">
-      My research investigates <strong>how coherent structures exchange heat, mass,
-      and momentum across density interfaces, and how they can be identified and
-      inferred from partial observations</strong>. I focus on transient structures
-      that can dominate transport yet are difficult to isolate: stratified wakes,
-      Langmuir cells, and evolving mesoscale eddies. My approach combines
+      My research investigates <strong>how coherent structures transport heat, mass,
+      and momentum in stratified flows, and how they can be identified and inferred
+      from partial observations</strong>. I focus on transient structures that can
+      dominate transport yet are difficult to isolate: wakes in a linearly
+      stratified fluid, evolving mesoscale eddies, and Langmuir turbulence in a
+      stratified surface layer. My approach combines
       controlled laboratory experiments with synchronized multi-instrument
       measurements, satellite observations, and reduced-order modeling.
     </p>
@@ -65,14 +66,14 @@ const journey = [
           poster: vid('osbl_lif_strat_compare.webp'),
           video: true,
           alt: 'Laser-induced fluorescence cross-sections of Langmuir turbulence in unstratified and stratified water',
-          caption: 'Cross-wind laser-induced fluorescence (LIF) sections, unstratified (left) and stratified (right), with wind toward the viewer. Counter-rotating structures appear first in the unstratified case; similar structures appear later under stratification.',
+          caption: 'Cross-wind laser-induced fluorescence (LIF) sections, unstratified (left) and stratified (right), with wind toward the viewer. Langmuir turbulence develops first in the unstratified case and later under stratification.',
         },
         {
           src: vid('osbl_les_tracer.mp4'),
           poster: vid('osbl_les_tracer.webp'),
           video: true,
-          alt: 'Large-eddy simulation of surface tracer being drawn down into Langmuir cells',
-          caption: 'Unstratified wave-averaged Craik–Leibovich simulation of the transition to Langmuir turbulence: surface tracer is drawn down into Langmuir cells.',
+          alt: 'Large-eddy simulation of surface tracer being mixed downward by Langmuir turbulence',
+          caption: 'Unstratified wave-averaged Craik–Leibovich simulation of the transition to Langmuir turbulence: surface tracer is mixed downward.',
           credit: 'Simulation: G. L. Wagner (Oceananigans.jl); see Wagner, Pizzo, Lenain & Veron (2023), J. Fluid Mech. 976, A8.',
         },
         {
@@ -124,9 +125,6 @@ const journey = [
         <a href="https://web.uri.edu/gso/meet/nick-pizzo/" target="_blank" rel="noopener">Nick Pizzo</a> (URI),
         <a href="https://glwagner.github.io/" target="_blank" rel="noopener">Greg Wagner</a> (Aeolus + MIT),
         <a href="https://www.udel.edu/academics/colleges/ceoe/departments/smsp/faculty/fabrice-veron/" target="_blank" rel="noopener">Fabrice Veron</a> (UD)
-        &middot;
-        <strong>Lab:</strong>
-        <a href="https://airsea.ucsd.edu/" target="_blank" rel="noopener">Air-Sea Interaction Laboratory</a>
       </p>
     </ResearchTheme>
 
@@ -146,7 +144,7 @@ const journey = [
           poster: vid('eddy_alongtrack.webp'),
           video: true,
           alt: 'A model eddy at full resolution, as seen by one day of along-track sampling, and over a 10-day repeat cycle',
-          caption: 'A model eddy at full resolution (top), as sampled by one day of along-track altimetry (middle), and over a full 10-day repeat cycle (bottom).',
+          caption: 'A model eddy at 24° latitude at full resolution (top), as sampled by one day of along-track altimetry (middle), and over a full 10-day repeat cycle (bottom). Sampling uses a single TOPEX-class reference mission only; the multi-mission case is shown in the figure.',
           credit: 'Simulation: J. Early’s quasigeostrophic model; sampling and animation: C.-Y. Ohh.',
         },
         {
@@ -233,8 +231,11 @@ const journey = [
         the dominant DMD mode alone was enough to identify the wake regime, and it
         matched between full 3D simulations and 2D planes measured in the
         experiment (Ohh &amp; Spedding, <em>PRF</em> 2022,
-        <span class="badge badge--accent">Editors' Suggestion</span>). I found that
-        asymmetric initial conditions produce vortex configurations that deviate from
+        <span class="badge badge--accent">Editors' Suggestion</span>). Towing an
+        inclined 6:1 prolate spheroid seeds the wake with coherent streamwise
+        vortices, so I could follow how they merge with the drag wake and evolve in
+        the background stratification. I found that these asymmetric initial
+        conditions produce vortex configurations that deviate from
         universal scaling and persist far longer than expected, with internal waves
         encoding information about the generating conditions. These results bear on
         the hydrodynamic signature of maneuvering submerged bodies
