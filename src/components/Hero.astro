@@ -8,9 +8,11 @@ import profile from '../data/profile.json';
       <h1 class="hero__name">Chan-Ye (Chris) Ohh</h1>
       <p class="hero__title">Postdoctoral Scholar</p>
       <p class="hero__affiliation">Marine Physical Laboratory, Scripps Institution of Oceanography, UC San Diego</p>
+      <p class="hero__fields">Experimental Fluid Mechanics &middot; Physical Oceanography</p>
       <p class="hero__tagline">
-        Stratified vortex dynamics across scales &mdash; from laboratory wakes and
-        surface-layer turbulence to mesoscale ocean eddies
+        Coherent structures in stratified flows &mdash; how they exchange heat, mass,
+        and momentum across density interfaces, and how to infer them from partial
+        observations
       </p>
       <div class="hero__links">
         <a href={profile.google_scholar} target="_blank" rel="noopener">Google Scholar</a>
@@ -62,6 +64,15 @@ import profile from '../data/profile.json';
     font-size: 1rem;
     color: var(--color-subtle);
     margin-bottom: 0.75rem;
+  }
+
+  .hero__fields {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: 0.6rem;
   }
 
   .hero__tagline {

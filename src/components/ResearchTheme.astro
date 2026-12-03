@@ -5,6 +5,10 @@ interface Figure {
   caption?: string;
   video?: boolean;
   poster?: string;
+  /** Attribution line shown under the caption (e.g. source of a simulation). */
+  credit?: string;
+  /** Span the full row in wide mode. */
+  span?: boolean;
 }
 
 interface Props {
@@ -30,7 +34,7 @@ const { title, subtitle, figures, reverse = false, wide = false, columns = 2 } =
   {figures.length > 0 && (
     <div class="theme__figures" style={wide ? `--cols: ${columns}` : undefined}>
       {figures.map((fig) => (
-        <figure class="theme__figure">
+        <figure class:list={['theme__figure', { 'theme__figure--span': fig.span }]}>
           {fig.video ? (
             <video
               src={fig.src}
@@ -47,7 +51,12 @@ const { title, subtitle, figures, reverse = false, wide = false, columns = 2 } =
               <img src={fig.src} alt={fig.alt} loading="lazy" />
             </a>
           )}
-          {fig.caption && <figcaption>{fig.caption}</figcaption>}
+          {(fig.caption || fig.credit) && (
+            <figcaption>
+              {fig.caption}
+              {fig.credit && <span class="theme__credit">{fig.credit}</span>}
+            </figcaption>
+          )}
         </figure>
       ))}
     </div>
@@ -103,6 +112,16 @@ const { title, subtitle, figures, reverse = false, wide = false, columns = 2 } =
 
   .theme__figure {
     margin: 0;
+  }
+
+  .theme--wide :global(.theme__figure--span) {
+    grid-column: 1 / -1;
+  }
+
+  .theme__figures :global(.theme__credit) {
+    display: block;
+    margin-top: 0.2rem;
+    font-style: italic;
   }
 
   .theme__figure img,
