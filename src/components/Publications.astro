@@ -7,6 +7,7 @@ const conferencePubs = publications.filter(
   (p) => p.type === 'conference-presentation' || p.type === 'conference-abstract'
 );
 const invitedTalks = publications.filter((p) => p.type === 'invited-talk');
+const theses = publications.filter((p) => p.type === 'thesis');
 
 // Conference talks from this year onward are shown; older ones are folded.
 const RECENT_FROM = 2022;
@@ -78,6 +79,21 @@ function getBadges(pub: any): { label: string; cssClass: string }[] {
               </a>
             )}
           </div>
+        </li>
+      ))}
+    </ol>
+
+    <h3 class="subsection-heading">Theses</h3>
+
+    <ol class="pub-list">
+      {theses.map((t) => (
+        <li class="pub-item">
+          <p class="pub-item__title">
+            <a href={t.url} target="_blank" rel="noopener">{t.title}</a>
+          </p>
+          <p class="pub-item__venue">
+            <em>{t.venue}</em>{` (${t.year})`}, advisor: {t.advisor}
+          </p>
         </li>
       ))}
     </ol>

@@ -59,6 +59,28 @@
     ]
   },
   {
+    "type": "thesis",
+    "title": "Pattern Generation in Stratified Wakes",
+    "authors": [
+      "Chan-Ye Ohh"
+    ],
+    "year": 2023,
+    "venue": "PhD dissertation, University of Southern California",
+    "advisor": "Geoffrey R. Spedding",
+    "url": "https://digitallibrary.usc.edu/asset-management/2A3BF1MFQTM27"
+  },
+  {
+    "type": "thesis",
+    "title": "Passive Rolling and Flapping Dynamics of a Heaving Λ Flyer",
+    "authors": [
+      "Chan-Ye Ohh"
+    ],
+    "year": 2017,
+    "venue": "MS thesis, University of Southern California",
+    "advisor": "Mitul Luhar",
+    "url": "https://digitallibrary.usc.edu/asset-management/2A3BF162XWKQ"
+  },
+  {
     "type": "conference-presentation",
     "title": "Transition to Langmuir turbulence in a stratified wind-drift layer",
     "authors": [

@@ -6,6 +6,11 @@ const vid = (name: string) => `${import.meta.env.BASE_URL}videos/${name}`;
 
 const journey = [
   {
+    when: '2015–2017',
+    where: 'USC · MS',
+    what: 'Passive stability of flapping flight',
+  },
+  {
     when: '2017–2023',
     where: 'USC · PhD',
     what: 'Coherent structures in stratified wakes',
@@ -194,14 +199,8 @@ const journey = [
       title="Coherent Structures in Stratified Wakes"
       subtitle="University of Southern California · 2017–2023 · ONR Subsurface Hydrodynamics"
       wide
+      colTemplate="2fr 3fr"
       figures={[
-        {
-          src: fig('jfm2024_fig10_vortex_asymmetry.webp'),
-          span: true,
-          alt: 'Time-averaged streamwise vorticity on cross-stream slices behind an inclined 6:1 spheroid, and the trajectories of the two vortex centroids',
-          caption: 'Time-averaged streamwise vorticity on cross-stream slices behind an inclined 6:1 prolate spheroid (a): the separated vortex pair develops increasing asymmetry downstream. Trajectories of the positive (red) and negative (blue) vortex centroids (b); the dashed line is from Jemison, Delaney & Kannepalli (2020).',
-          credit: 'Ohh & Spedding (2024), J. Fluid Mech. 997, A43, Fig. 10.',
-        },
         {
           src: vid('wake_shadowgraph.mp4'),
           poster: vid('wake_shadowgraph.webp'),
@@ -210,7 +209,22 @@ const journey = [
           caption: 'Shadowgraph of the wake behind an inclined 6:1 prolate spheroid towed through stratified water.',
         },
         {
+          src: fig('jfm2024_fig9b_qcriterion.webp'),
+          alt: 'Q-criterion isosurfaces of the wake behind an inclined 6:1 spheroid, colored by lateral vorticity, with a magnified inset',
+          caption: 'Q-criterion isosurfaces from tomographic PIV behind a 6:1 prolate spheroid inclined at 10° (unstratified case), colored by lateral vorticity; the inset magnifies the boxed region.',
+          credit: 'Ohh & Spedding (2024), J. Fluid Mech. 997, A43, Fig. 9(b).',
+        },
+        {
+          src: fig('jfm2024_fig10_vortex_asymmetry.webp'),
+          span: true,
+          alt: 'Time-averaged streamwise vorticity on cross-stream slices behind an inclined 6:1 spheroid, and the trajectories of the two vortex centroids',
+          caption: 'Time-averaged streamwise vorticity on cross-stream slices behind an inclined 6:1 prolate spheroid in the unstratified case (a): the separated vortex pair develops increasing asymmetry downstream. Trajectories of the positive (red) and negative (blue) vortex centroids (b); the dashed line is from Jemison, Delaney & Kannepalli (2020).',
+          credit: 'Ohh & Spedding (2024), J. Fluid Mech. 997, A43, Fig. 10.',
+        },
+        {
           src: fig('prf2022_fig6_regimes_dmd.webp'),
+          span: true,
+          narrow: true,
           alt: 'Five sphere-wake regimes: simulated flow snapshots alongside the dominant DMD mode from simulation and experiment',
           caption: 'Five stratified sphere-wake regimes: (a) vortex street, (b) symmetric non-oscillatory, (c) asymmetric non-oscillatory, (d) planar oscillatory, (e) spiral mode. Left: simulated streamwise velocity on vertical and horizontal centerplanes. Middle and right: the dominant DMD mode from 3D simulation and from 2D experimental measurements.',
           credit: 'Ohh & Spedding (2022), Phys. Rev. Fluids 7, 024801, Fig. 6.',
@@ -257,6 +271,52 @@ const journey = [
         <a href="https://stratlab.usc.edu/" target="_blank" rel="noopener">Geoffrey Spedding</a>
       </p>
     </ResearchTheme>
+
+    <ResearchTheme
+      title="Passive Stability of Flapping Flight"
+      subtitle="University of Southern California · 2015–2017 · MS thesis"
+      wide
+      colTemplate="3fr 2fr"
+      figures={[
+        {
+          src: fig('ms2017_fig3-1_flyer_rotation.webp'),
+          alt: 'Rotation angle of a heaving Lambda flyer over two heaving periods for five cases, with matching video frames',
+          caption: 'Five rotational behaviors (a)–(e) of a heaving Λ flyer: rotation angle θ over two heaving periods (left) with matching video frames (right).',
+          credit: 'Ohh (2017), MS thesis, Fig. 3.1.',
+        },
+        {
+          src: vid('flyer_flowvis.mp4'),
+          poster: vid('flyer_flowvis.webp'),
+          video: true,
+          alt: 'Laser flow visualization of a heaving Lambda flyer shedding vortices',
+          caption: 'Flow visualization of a heaving Λ flyer, showing the vortices it sheds.',
+          credit: 'Video: C.-Y. Ohh and M. Luhar.',
+        },
+      ]}
+    >
+      <p>
+        For my MS thesis,
+        <a href="https://digitallibrary.usc.edu/asset-management/2A3BF162XWKQ" target="_blank" rel="noopener"><em>Passive Rolling and Flapping Dynamics of a Heaving &Lambda; Flyer</em></a>,
+        in Mitul Luhar&rsquo;s
+        <a href="https://sites.usc.edu/fsi/" target="_blank" rel="noopener">Fluid&ndash;Structure Interactions Lab</a>,
+        I investigated how fluid&ndash;structure interaction can passively stabilize
+        flapping flight. I developed an object-tracking algorithm to measure the
+        rolling and flapping of a heaving flyer, and built an ODE model of flyer
+        stability from a torque balance with physics-based parameters.
+      </p>
+      <p class="theme__papers">
+        <strong>In prep:</strong> Luhar, Huang, Ohh, Wen &amp; Kanso, Rotational dynamics of oscillating &Lambda;-flyers
+        &middot;
+        <strong>Related:</strong>
+        <a href="https://doi.org/10.1017/jfm.2018.446" target="_blank" rel="noopener">Huang, Ristroph, Luhar &amp; Kanso (2018) <em>JFM</em></a>
+        &middot;
+        <strong>Talks:</strong> APS-DFD 2016, Southern California Flow Physics Symposium 2016, 2017
+        &middot;
+        <strong>With:</strong>
+        <a href="https://viterbi.usc.edu/directory/faculty/Luhar/Mitul" target="_blank" rel="noopener">Mitul Luhar</a> (advisor),
+        <a href="https://viterbi.usc.edu/directory/faculty/Kanso/Eva" target="_blank" rel="noopener">Eva Kanso</a>
+      </p>
+    </ResearchTheme>
   </div>
 </section>
 
@@ -270,7 +330,7 @@ const journey = [
   .journey {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
     margin: 0 0 3rem;
     padding: 0;

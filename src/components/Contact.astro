@@ -15,16 +15,6 @@ const email = profile.emails_public[1].email; // cohh@ucsd.edu
       </div>
 
       <div class="contact__block">
-        <h3>Institution</h3>
-        <p>
-          <a href={profile.links.scripps_profile} target="_blank" rel="noopener">Scripps Institution of Oceanography</a>
-        </p>
-        <p>
-          <a href={profile.links.airsea_lab_people} target="_blank" rel="noopener">Air-Sea Interaction Laboratory</a>
-        </p>
-      </div>
-
-      <div class="contact__block">
         <h3>Profiles</h3>
         <p><a href={profile.google_scholar} target="_blank" rel="noopener">Google Scholar</a></p>
         <p><a href={`https://orcid.org/${profile.orcid}`} target="_blank" rel="noopener">ORCID</a></p>
@@ -45,7 +35,7 @@ const email = profile.emails_public[1].email; // cohh@ucsd.edu
 <style>
   .contact__grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 18rem));
     gap: 2rem;
     margin-top: 1.5rem;
   }

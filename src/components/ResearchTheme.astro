@@ -9,6 +9,8 @@ interface Figure {
   credit?: string;
   /** Span the full row in wide mode. */
   span?: boolean;
+  /** With span: cap the width and center it (for tall figures). */
+  narrow?: boolean;
 }
 
 interface Props {
@@ -20,9 +22,19 @@ interface Props {
   wide?: boolean;
   /** Number of figure columns in wide mode (default 2). */
   columns?: number;
+  /** Optional explicit grid-template-columns for wide mode, e.g. "2fr 3fr". */
+  colTemplate?: string;
 }
 
-const { title, subtitle, figures, reverse = false, wide = false, columns = 2 } = Astro.props;
+const { title, subtitle, figures, reverse = false, wide = false, columns = 2, colTemplate } = Astro.props;
+const gridStyle = wide
+  ? colTemplate
+    ? `--tpl: ${colTemplate
+        .split(/\s+/)
+        .map((c) => `minmax(0, ${c})`)
+        .join(' ')}`
+    : `--cols: ${columns}`
+  : undefined;
 ---
 
 <div class:list={['theme', { 'theme--reverse': reverse, 'theme--wide': wide }]}>
@@ -32,9 +44,9 @@ const { title, subtitle, figures, reverse = false, wide = false, columns = 2 } =
     <slot />
   </div>
   {figures.length > 0 && (
-    <div class="theme__figures" style={wide ? `--cols: ${columns}` : undefined}>
+    <div class="theme__figures" style={gridStyle}>
       {figures.map((fig) => (
-        <figure class:list={['theme__figure', { 'theme__figure--span': fig.span }]}>
+        <figure class:list={['theme__figure', { 'theme__figure--span': fig.span, 'theme__figure--narrow': fig.narrow }]}>
           {fig.video ? (
             <video
               src={fig.src}
@@ -105,7 +117,7 @@ const { title, subtitle, figures, reverse = false, wide = false, columns = 2 } =
     flex: none;
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+    grid-template-columns: var(--tpl, repeat(var(--cols, 2), minmax(0, 1fr)));
     align-items: start;
     gap: 1.25rem;
   }
@@ -116,6 +128,12 @@ const { title, subtitle, figures, reverse = false, wide = false, columns = 2 } =
 
   .theme--wide :global(.theme__figure--span) {
     grid-column: 1 / -1;
+  }
+
+  .theme--wide :global(.theme__figure--narrow) {
+    width: 100%;
+    max-width: 640px;
+    justify-self: center;
   }
 
   .theme__figures :global(.theme__credit) {
