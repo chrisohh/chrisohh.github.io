@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cysite-dev",
+      "runtimeExecutable": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\b2aa64cec4382097\\7cbaa6ff-9660-4ae0-93ba-892f2f9255fd\\scratchpad\\node\\node-v22.11.0-win-x64\\node.exe",
+      "runtimeArgs": ["node_modules/astro/astro.js", "dev", "--port", "4321"],
+      "port": 4321
+    }
+  ]
+}
