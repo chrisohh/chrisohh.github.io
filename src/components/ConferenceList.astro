@@ -1,0 +1,53 @@
+---
+interface Props {
+  pubs: any[];
+}
+
+const { pubs } = Astro.props;
+
+function formatAuthors(authors: string[]): string[] {
+  return authors.map((a) => (a === 'Chan-Ye Ohh' ? `<strong>${a}</strong>` : a));
+}
+
+function getBadges(pub: any): { label: string; cssClass: string }[] {
+  const badges: { label: string; cssClass: string }[] = [];
+  for (const note of pub.notes || []) {
+    if (note.toLowerCase().includes('poster award')) badges.push({ label: 'Poster Award (2nd Place)', cssClass: 'badge--accent' });
+  }
+  return badges;
+}
+
+function urlLabel(url: string): string {
+  return url.includes('archive.aps.org') ? 'Abstract' : 'Award news';
+}
+---
+
+<ol class="pub-list">
+  {pubs.map((pub) => (
+    <li class="pub-item">
+      <p class="pub-item__authors" set:html={formatAuthors(pub.authors).join(', ')} />
+      <p class="pub-item__title">{pub.title}</p>
+      <p class="pub-item__venue">
+        <em>{pub.venue}</em>
+        {pub.location && `, ${pub.location}`}
+        {` (${pub.year})`}
+        {pub.format && ` — ${pub.format}`}
+      </p>
+      {(getBadges(pub).length > 0 || pub.url || pub.pdf) && (
+        <div class="pub-item__meta">
+          {getBadges(pub).map((b) => (
+            <span class={`badge ${b.cssClass}`}>{b.label}</span>
+          ))}
+          {pub.url && (
+            <a href={pub.url} target="_blank" rel="noopener" class="pub-item__link">
+              {urlLabel(pub.url)}
+            </a>
+          )}
+          {pub.pdf && (
+            <a href={`${import.meta.env.BASE_URL}${pub.pdf}`} class="pub-item__link">PDF</a>
+          )}
+        </div>
+      )}
+    </li>
+  ))}
+</ol>

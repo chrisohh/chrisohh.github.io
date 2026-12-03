@@ -1,100 +1,321 @@
 ---
 import ResearchTheme from './ResearchTheme.astro';
+
+const fig = (name: string) => `${import.meta.env.BASE_URL}images/figures/${name}`;
+const vid = (name: string) => `${import.meta.env.BASE_URL}videos/${name}`;
+
+const journey = [
+  {
+    when: '2017–2023',
+    where: 'USC · PhD',
+    what: 'Coherent structures in stratified wakes',
+  },
+  {
+    when: '2023–2025',
+    where: 'APL-UW · Postdoc',
+    what: 'Mesoscale eddies from sparse satellite observations',
+  },
+  {
+    when: '2025–present',
+    where: 'Scripps · Postdoc',
+    what: 'Wind- and wave-driven mixing in a stratified surface layer',
+  },
+];
 ---
 
 <section class="research" id="research">
   <div class="container">
     <h2>Research</h2>
 
+    <p class="research__intro">
+      My research investigates <strong>how coherent structures exchange heat, mass,
+      and momentum across density interfaces, and how they can be identified and
+      inferred from partial observations</strong>. I focus on transient structures
+      &mdash; stratified wakes, Langmuir cells, and evolving mesoscale eddies &mdash;
+      that can dominate transport yet are difficult to isolate. My approach combines
+      controlled laboratory experiments with synchronized multi-instrument
+      measurements, satellite observations, and reduced-order modeling.
+    </p>
+
+    <ol class="journey">
+      {journey.map((j) => (
+        <li class="journey__item">
+          <span class="journey__when">{j.when}</span>
+          <span class="journey__where">{j.where}</span>
+          <span class="journey__what">{j.what}</span>
+        </li>
+      ))}
+    </ol>
+
     <ResearchTheme
-      title="Stratified Ocean Wakes"
+      title="Wind- and Wave-Driven Mixing in a Stratified Surface Layer"
+      subtitle="Scripps Institution of Oceanography · 2025–present · NSF Division of Ocean Sciences"
+      wide
       figures={[
         {
-          src: `${import.meta.env.BASE_URL}images/figures/JFM_2024_997_A43_Fig2_experimental_setup.png`,
-          alt: 'Tow-tank experimental setup for stratified wake measurements',
+          src: vid('osbl_mixed_layer_deepening.mp4'),
+          poster: vid('osbl_mixed_layer_deepening.webp'),
+          video: true,
+          span: true,
+          alt: 'Dye visualization of mixed-layer deepening in unstratified and stratified water, with mixed-layer depth over time',
+          caption: 'Mixed-layer deepening as the wind ramps up over initially calm water: unstratified (left) vs. stratified (middle), with mixed-layer depth over time (right). Stratification slows the deepening.',
         },
         {
-          src: `${import.meta.env.BASE_URL}images/figures/JFM_2024_997_A43_Fig10_vorticity_trajectory.png`,
-          alt: 'Streamwise vorticity and vortex trajectory measurements',
+          src: vid('osbl_lif_strat_compare.mp4'),
+          poster: vid('osbl_lif_strat_compare.webp'),
+          video: true,
+          alt: 'Laser-induced fluorescence cross-sections of Langmuir turbulence in unstratified and stratified water',
+          caption: 'Cross-wind laser-induced fluorescence (LIF) sections, unstratified (left) and stratified (right), with wind toward the viewer. Counter-rotating structures appear first in the unstratified case; similar structures appear later under stratification.',
+        },
+        {
+          src: vid('osbl_les_tracer.mp4'),
+          poster: vid('osbl_les_tracer.webp'),
+          video: true,
+          alt: 'Large-eddy simulation of surface tracer being drawn down into Langmuir cells',
+          caption: 'Unstratified wave-averaged Craik–Leibovich simulation of the transition to Langmuir turbulence: surface tracer is drawn down into Langmuir cells.',
+          credit: 'Simulation: G. L. Wagner (Oceananigans.jl); see Wagner, Pizzo, Lenain & Veron (2023), J. Fluid Mech. 976, A8.',
+        },
+        {
+          src: vid('osbl_ir_wave_slope.mp4'),
+          poster: vid('osbl_ir_wave_slope.webp'),
+          video: true,
+          span: true,
+          alt: 'Infrared surface temperature field next to the measured wave-slope field',
+          caption: 'Colocated infrared surface temperature (left) and color-imaging slope-gauge wave slope (right). Upwelling cells that disrupt the cool skin layer coincide with the steepest regions of a spatially heterogeneous wave-slope field.',
         },
       ]}
     >
       <p>
-        When objects move through density-stratified water &mdash; as submarines,
-        autonomous underwater vehicles, and marine organisms do in the ocean &mdash;
-        their wakes behave fundamentally differently than in uniform fluid. Buoyancy
-        forces suppress vertical motions, reorganize vortex structures, and create
-        distinctive internal wave signatures that can persist far downstream.
+        Langmuir turbulence is a wave-catalyzed instability that can mix the upper
+        ocean more effectively than wind shear alone. My current research asks how
+        stratification modifies the transition to Langmuir turbulence, and how this
+        controls the transport of momentum and heat across the air&ndash;sea interface.
       </p>
       <p>
-        My experimental work uses a large tow tank with precisely controlled density
-        stratification to study these wakes systematically. By towing scaled models
-        through stably stratified water and measuring the resulting flow fields with
-        particle image velocimetry (PIV), I have mapped how wake structure transitions
-        across the Reynolds number and Froude number parameter space.
+        To isolate the governing physics under controlled stratification, I designed
+        and built a wind generator for salt-stratified conditions that converts the
+        Scripps glass wave channel into a dedicated stratified wind-wave facility. I
+        operate a synchronized suite of air and water instruments &mdash; hot-wire and
+        sonic anemometry, laser-induced fluorescence, a fast CT profiler and
+        thermistors, infrared thermography, a color-imaging slope gauge, and wave
+        gauges &mdash; so that wind stress, density structure, surface temperature,
+        and the wave-slope field are resolved at the same instant.
+      </p>
+      <p>
+        Preliminary results show that stratification slows mixed-layer deepening, and
+        that upwelling cells disrupting the cool skin layer are colocated with the
+        steepest regions of a spatially heterogeneous wave-slope field. The
+        measurements are being compared directly with simulations of the
+        wave-averaged Craik&ndash;Leibovich equations by co-PI Greg Wagner, forced
+        with Stokes drift derived from the measured wave field. Wagner et al. (2023)
+        compared this model with <em>unstratified</em> laboratory experiments; these
+        experiments extend that test to a stratified surface layer. My next campaign
+        integrates particle image velocimetry for direct velocity comparison.
       </p>
       <p class="theme__papers">
-        <strong>Related:</strong>
-        <a href="https://doi.org/10.1017/jfm.2024.829" target="_blank" rel="noopener">Ohh &amp; Spedding (2024) <em>JFM</em></a>,
-        <a href="https://doi.org/10.1103/PhysRevFluids.7.024801" target="_blank" rel="noopener">Ohh &amp; Spedding (2022) <em>PRF</em></a>
-      </p>
-    </ResearchTheme>
-
-    <ResearchTheme
-      title="Data-Driven Flow Identification"
-      reverse
-      figures={[
-        {
-          src: `${import.meta.env.BASE_URL}images/figures/PRF_2022_024801_Fig6_snapshots_DMD_modes.png`,
-          alt: 'DMD mode comparison between simulation and experiment',
-        },
-        {
-          src: `${import.meta.env.BASE_URL}images/figures/PRF_2022_024801_Fig13_TDMD_example.png`,
-          alt: 'Time-resolved dynamic mode decomposition analysis',
-        },
-      ]}
-    >
-      <p>
-        Real ocean measurements are sparse &mdash; sensors are expensive, and you
-        rarely have the luxury of full-field data. How do you identify what kind of
-        flow you are observing from just a handful of measurement points?
-      </p>
-      <p>
-        I develop data-driven methods that extract physically meaningful flow
-        structures from limited experimental data. My primary tool is dynamic mode
-        decomposition (DMD), a technique that decomposes unsteady flow fields into
-        spatiotemporal modes. Applied to stratified wake experiments, DMD reveals the
-        dominant oscillatory structures that characterize different wake regimes.
-      </p>
-      <p>
-        My 2022 paper on this topic was selected as an
-        <span class="badge badge--accent">Editor's Suggestion</span>
-        in <em>Physical Review Fluids</em>.
+        <strong>Builds on:</strong>
+        <a href="https://doi.org/10.1017/jfm.2023.920" target="_blank" rel="noopener">Wagner, Pizzo, Lenain &amp; Veron (2023) <em>JFM</em></a>
+        &middot;
+        <strong>Talks:</strong> Ocean Sciences Meeting 2026, APS-DFD 2026
       </p>
       <p class="theme__papers">
-        <strong>Related:</strong>
-        <a href="https://doi.org/10.1103/PhysRevFluids.7.024801" target="_blank" rel="noopener">Ohh &amp; Spedding (2022) <em>PRF</em></a>,
-        <a href="https://doi.org/10.1103/PhysRevFluids.7.033803" target="_blank" rel="noopener">Chinta, Ohh et al. (2022) <em>PRF</em></a>
-      </p>
-    </ResearchTheme>
-
-    <ResearchTheme
-      title="Air-Sea Interaction"
-      figures={[]}
-    >
-      <div class="todo">
-        <span class="todo__file">src/components/Research.astro</span>
-        <p class="todo__text">
-          Describe your current postdoctoral research with Luc Lenain in the
-          Air-Sea Interaction Laboratory. Topics may include: surface wave
-          dynamics, air-sea fluxes, upper ocean turbulence, wave breaking,
-          remote sensing, or instrumentation. Add figures when available.
-        </p>
-      </div>
-      <p class="theme__papers">
+        <strong>With:</strong>
+        <a href="https://llenain.scrippsprofiles.ucsd.edu/" target="_blank" rel="noopener">Luc Lenain</a> (SIO),
+        <a href="https://web.uri.edu/gso/meet/nick-pizzo/" target="_blank" rel="noopener">Nick Pizzo</a> (URI),
+        <a href="https://glwagner.github.io/" target="_blank" rel="noopener">Greg Wagner</a> (MIT),
+        <a href="https://www.udel.edu/academics/colleges/ceoe/departments/smsp/faculty/fabrice-veron/" target="_blank" rel="noopener">Fabrice Veron</a> (UD)
+        &middot;
         <strong>Lab:</strong>
         <a href="https://airsea.ucsd.edu/" target="_blank" rel="noopener">Air-Sea Interaction Laboratory</a>
       </p>
     </ResearchTheme>
+
+    <ResearchTheme
+      title="Mesoscale Eddies from Sparse Satellite Observations"
+      subtitle="Applied Physics Laboratory, University of Washington · 2023–2025 · NASA ROSES"
+      wide
+      figures={[
+        {
+          src: fig('eddy_multimission_agulhas.webp'),
+          alt: 'Multi-mission altimeter tracks along an Agulhas ring path, with eddy-centric reconstructions from satellite data and from a numerical model',
+          caption: 'Multi-mission altimeter tracks sampling an Agulhas ring along its path (top), with eddy-centric reconstructions from satellite observations (bottom left) and from a numerical model with simulated drifters (bottom right).',
+          credit: 'Ohh et al., in prep. for Geophysical Research Letters.',
+        },
+        {
+          src: vid('eddy_alongtrack.mp4'),
+          poster: vid('eddy_alongtrack.webp'),
+          video: true,
+          alt: 'A model eddy at full resolution, as seen by one day of along-track sampling, and over a 10-day repeat cycle',
+          caption: 'A model eddy at full resolution (top), as sampled by one day of along-track altimetry (middle), and over a full 10-day repeat cycle (bottom).',
+          credit: 'Simulation: J. Early’s quasigeostrophic model; sampling and animation: C.-Y. Ohh.',
+        },
+        {
+          src: vid('eddy_filaments.mp4'),
+          poster: vid('eddy_filaments.webp'),
+          video: true,
+          alt: 'Simulated mesoscale eddy in an eddy-centered frame, precessing and shedding filaments',
+          caption: 'A model eddy in an eddy-centered frame over ~250 days: departures from circularity, precession, and filament shedding.',
+          credit: 'Simulation: J. Early’s quasigeostrophic model; animation: C.-Y. Ohh.',
+        },
+        {
+          src: vid('eddy_drifters.mp4'),
+          poster: vid('eddy_drifters.webp'),
+          video: true,
+          alt: 'Streamfunction of a simulated eddy with Lagrangian particles seeded in its core',
+          caption: 'Particles seeded in a model eddy core: most stay trapped while some leak out along the trailing edge.',
+          credit: 'Simulation: J. Early’s quasigeostrophic model; animation: C.-Y. Ohh.',
+        },
+      ]}
+    >
+      <p>
+        Mesoscale eddies carry heat, salt, and nutrients over long distances, but
+        satellite altimeters observe them only along sparse, irregular ground tracks.
+        Most studies rely on <em>mapped</em> products interpolated between tracks,
+        whose effect on individual eddies is difficult to quantify.
+      </p>
+      <p>
+        I developed an <strong>eddy-centric analytical model</strong> with isolated
+        features (shape, rotation rate, radial structure) that predicts the variance
+        signature of a specific eddy given a satellite&rsquo;s scanning geometry,
+        separating what the measurement resolves from what it misses. I validated it
+        by subsampling simulations along synthetic satellite tracks. Extended to the
+        full altimeter constellation, the framework quantified how orbital diversity
+        reduces the required observation time, and how mapped products systematically
+        underestimate eddy amplitude, distort radial structure, and suppress energy in
+        ways that depend predictably on eddy size relative to track spacing.
+      </p>
+      <p>
+        I co-created
+        <a href="https://github.com/jonathanlilly/EddyLab" target="_blank" rel="noopener">EddyLab</a>,
+        an open-source toolbox for eddy analysis integrated with the
+        <a href="https://oceaneddies.org" target="_blank" rel="noopener">oceaneddies.org</a> database.
+      </p>
+      <p class="theme__papers">
+        <strong>With:</strong>
+        <a href="https://apl.uw.edu/people/profile.php?last_name=Gaube&first_name=Peter" target="_blank" rel="noopener">Peter Gaube</a> (APL-UW),
+        <a href="https://www.nwra.com/people/224/" target="_blank" rel="noopener">Jeffrey Early</a> (NWRA),
+        <a href="https://www.psi.edu/staff/profile/jonathan-lilly/" target="_blank" rel="noopener">Jonathan Lilly</a> (PSI)
+        &middot;
+        <strong>In prep:</strong> Ohh et al., <em>Geophysical Research Letters</em>
+      </p>
+    </ResearchTheme>
+
+    <ResearchTheme
+      title="Coherent Structures in Stratified Wakes"
+      subtitle="University of Southern California · 2017–2023 · ONR Subsurface Hydrodynamics"
+      wide
+      columns={3}
+      figures={[
+        {
+          src: fig('wake_tomopiv_3d.webp'),
+          alt: 'Three-dimensional wake structures behind a 6:1 prolate spheroid from tomographic PIV',
+          caption: '3D wake structures from tomographic PIV, showing the separation vortex pair and wake instabilities.',
+          credit: 'Ohh & Spedding (2024), J. Fluid Mech. 997, A43.',
+        },
+        {
+          src: vid('wake_shadowgraph.mp4'),
+          poster: vid('wake_shadowgraph.webp'),
+          video: true,
+          alt: 'Shadowgraph of the turbulent wake behind an inclined 6:1 spheroid in stratified water',
+          caption: 'Shadowgraph of the wake behind an inclined 6:1 prolate spheroid towed through stratified water.',
+        },
+        {
+          src: fig('wake_piv_dmd.webp'),
+          alt: 'Planar PIV of a stratified wake and a dynamic mode from modal analysis',
+          caption: 'Planar PIV of a stratified wake (top) and a dominant mode from dynamic mode decomposition (bottom).',
+          credit: 'Ohh & Spedding (2022), Phys. Rev. Fluids 7, 024801.',
+        },
+      ]}
+    >
+      <p>
+        Wakes of bodies moving through stratified water &mdash; submarines,
+        autonomous vehicles, and marine animals &mdash; contain coexisting vortex
+        pairs, internal waves, turbulence, and a mean momentum defect, all interacting
+        as buoyancy changes their relative importance.
+      </p>
+      <p>
+        In a refractive-index-matched, salt-stratified tow tank, I generated these
+        flows and measured them with tomographic PIV. Because tomographic PIV captures
+        only a sub-volume, I combined it with orthogonal planar PIV and used
+        <strong>dynamic mode decomposition</strong> (DMD) to isolate individual
+        mechanisms from the coupled system
+        (Ohh &amp; Spedding, <em>PRF</em> 2022,
+        <span class="badge badge--accent">Editors' Suggestion</span>). I found that
+        asymmetric initial conditions produce vortex configurations that deviate from
+        universal scaling and persist far longer than expected, with internal waves
+        encoding information about the generating conditions &mdash; with implications
+        for the hydrodynamic signature of maneuvering submerged bodies
+        (Ohh &amp; Spedding, <em>JFM</em> 2024).
+      </p>
+      <p>
+        Collaborations tested detection from limited data through machine-learning
+        regime classification (Tu et al., APS-DFD 2020) and sparse reconstruction
+        using library-based regression and convolutional neural networks
+        (Chinta et al., <em>PRF</em> 2022).
+      </p>
+      <p class="theme__papers">
+        <strong>Papers:</strong>
+        <a href="https://doi.org/10.1017/jfm.2024.829" target="_blank" rel="noopener">Ohh &amp; Spedding (2024) <em>JFM</em></a>,
+        <a href="https://doi.org/10.1103/PhysRevFluids.7.024801" target="_blank" rel="noopener">Ohh &amp; Spedding (2022) <em>PRF</em></a>,
+        <a href="https://doi.org/10.1103/PhysRevFluids.7.033803" target="_blank" rel="noopener">Chinta, Ohh et al. (2022) <em>PRF</em></a>
+        &middot;
+        <strong>Advisor:</strong>
+        <a href="https://stratlab.usc.edu/" target="_blank" rel="noopener">Geoffrey Spedding</a>
+      </p>
+    </ResearchTheme>
   </div>
 </section>
+
+<style>
+  .research__intro {
+    font-size: 1.05rem;
+    max-width: 52rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .journey {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 0 3rem;
+    padding: 0;
+  }
+
+  .journey__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.9rem 1rem;
+    border-top: 3px solid var(--color-primary);
+    background: var(--color-section-alt);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  .journey__item:last-child {
+    border-top-color: var(--color-accent);
+  }
+
+  .journey__when {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--color-subtle);
+  }
+
+  .journey__where {
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .journey__what {
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 768px) {
+    .journey {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
