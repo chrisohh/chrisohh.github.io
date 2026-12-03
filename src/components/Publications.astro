@@ -1,10 +1,30 @@
 ---
 import publications from '../data/publications.json';
+import ConferenceList from './ConferenceList.astro';
 
 const journalPubs = publications.filter((p) => p.type === 'journal-article');
 const conferencePubs = publications.filter(
   (p) => p.type === 'conference-presentation' || p.type === 'conference-abstract'
 );
+const invitedTalks = publications.filter((p) => p.type === 'invited-talk');
+
+// Conference talks from this year onward are shown; older ones are folded.
+const RECENT_FROM = 2022;
+const recentConf = conferencePubs.filter((p) => p.year >= RECENT_FROM);
+const earlierConf = conferencePubs.filter((p) => p.year < RECENT_FROM);
+
+function youtubeId(url: string): string | null {
+  const m = url.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
+function formatDate(iso: string): string {
+  return new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+}
 
 function formatAuthors(authors: string[]): string[] {
   return authors.map((a) => (a === 'Chan-Ye Ohh' ? `<strong>${a}</strong>` : a));
@@ -62,39 +82,46 @@ function getBadges(pub: any): { label: string; cssClass: string }[] {
       ))}
     </ol>
 
-    <h3 class="subsection-heading">Presentations</h3>
+    <h3 class="subsection-heading" id="talks">Invited Talks &amp; Seminars</h3>
 
     <ol class="pub-list">
-      {conferencePubs.map((pub) => (
+      {invitedTalks.map((talk) => (
         <li class="pub-item">
-          <p class="pub-item__authors" set:html={formatAuthors(pub.authors).join(', ')} />
-          <p class="pub-item__title">{pub.title}</p>
+          <p class="pub-item__title">{talk.title}</p>
           <p class="pub-item__venue">
-            <em>{pub.venue}</em>
-            {pub.location && `, ${pub.location}`}
-            {` (${pub.year})`}
-            {pub.format && ` — ${pub.format}`}
+            <em>{talk.venue}</em>
+            {talk.location && `, ${talk.location}`}
+            {talk.date ? ` (${formatDate(talk.date)})` : ` (${talk.year})`}
           </p>
-          <div class="pub-item__meta">
-            {getBadges(pub).map((b) => (
-              <span class={`badge ${b.cssClass}`}>{b.label}</span>
-            ))}
-            {pub.url && (
-              <a href={pub.url} target="_blank" rel="noopener" class="pub-item__link">
-                Abstract
-              </a>
-            )}
-            {pub.pdf && (
-              <a href={`${import.meta.env.BASE_URL}${pub.pdf}`} class="pub-item__link">PDF</a>
-            )}
-          </div>
+          {talk.video && youtubeId(talk.video) && (
+            <div class="talk-embed">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${youtubeId(talk.video)}`}
+                title={`Video: ${talk.title}`}
+                loading="lazy"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          )}
         </li>
       ))}
     </ol>
+
+    <h3 class="subsection-heading">Conference Presentations</h3>
+
+    <ConferenceList pubs={recentConf} />
+
+    {earlierConf.length > 0 && (
+      <details class="pub-more">
+        <summary>Show {earlierConf.length} earlier presentations ({RECENT_FROM - 1} and before)</summary>
+        <ConferenceList pubs={earlierConf} />
+      </details>
+    )}
   </div>
 </section>
 
-<style>
+<style is:global>
   .publications {
     background: var(--color-section-alt);
   }
@@ -151,6 +178,34 @@ function getBadges(pub: any): { label: string; cssClass: string }[] {
     padding: 0.15rem 0.5rem;
     border: 1px solid var(--color-primary);
     border-radius: 4px;
+  }
+
+  .talk-embed {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    aspect-ratio: 16 / 9;
+    margin-top: 0.5rem;
+  }
+
+  .talk-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: var(--radius);
+  }
+
+  .pub-more {
+    margin-top: 0.5rem;
+  }
+
+  .pub-more summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--color-primary);
+    padding: 0.5rem 0;
   }
 
   .pub-item__link:hover {

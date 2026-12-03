@@ -1,20 +1,218 @@
 ---
 import ResearchTheme from './ResearchTheme.astro';
+
+const fig = (name: string) => `${import.meta.env.BASE_URL}images/figures/${name}`;
+const vid = (name: string) => `${import.meta.env.BASE_URL}videos/${name}`;
+
+const journey = [
+  {
+    when: '2017–2023',
+    where: 'USC · PhD',
+    what: 'Pattern generation in stratified wakes',
+    scale: 'cm – m',
+  },
+  {
+    when: '2023–2025',
+    where: 'APL-UW · Postdoc',
+    what: 'Mesoscale eddy dynamics from satellite altimetry',
+    scale: '10 – 100 km',
+  },
+  {
+    when: '2025–present',
+    where: 'Scripps · Postdoc',
+    what: 'Stratified turbulent mixing in the ocean surface boundary layer',
+    scale: 'mm – m',
+  },
+];
 ---
 
 <section class="research" id="research">
   <div class="container">
     <h2>Research</h2>
 
+    <p class="research__intro">
+      A common thread runs through my work: <strong>how coherent vortical
+      structures form, persist, and evolve in a stratified ocean</strong>, and how
+      to recognize them from sparse or surface-only observations. I have followed
+      this question across scales, from centimeter-scale wakes in a tow tank, to
+      mesoscale eddies hundreds of kilometers across seen from orbit, to the
+      wind- and wave-driven turbulence that mixes the upper ocean.
+    </p>
+
+    <ol class="journey">
+      {journey.map((j) => (
+        <li class="journey__item">
+          <span class="journey__when">{j.when}</span>
+          <span class="journey__where">{j.where}</span>
+          <span class="journey__what">{j.what}</span>
+          <span class="journey__scale">{j.scale}</span>
+        </li>
+      ))}
+    </ol>
+
     <ResearchTheme
-      title="Stratified Ocean Wakes"
+      title="Ocean Surface Boundary Layer Mixing"
+      subtitle="Scripps Institution of Oceanography · 2025–present · NSF Division of Ocean Sciences"
+      wide
       figures={[
         {
-          src: `${import.meta.env.BASE_URL}images/figures/JFM_2024_997_A43_Fig2_experimental_setup.png`,
-          alt: 'Tow-tank experimental setup for stratified wake measurements',
+          src: vid('osbl_flume_side.mp4'),
+          poster: vid('osbl_flume_side.webp'),
+          video: true,
+          alt: 'Side view of the wind-wave flume: dyed fresh water over salt water with wind-driven waves',
+          caption: 'Side view of the flume: dyed fresh water (blue) over salt water (orange). Wind raises waves, and the surface layer begins to mix down into the stratified interior.',
         },
         {
-          src: `${import.meta.env.BASE_URL}images/figures/JFM_2024_997_A43_Fig10_vorticity_trajectory.png`,
+          src: vid('osbl_dye_closeup.mp4'),
+          poster: vid('osbl_dye_closeup.webp'),
+          video: true,
+          alt: 'Close-up of the stratified interface being churned under wind and waves',
+          caption: 'Close-up of the stratified layers under wind and waves: turbulence in the surface layer churns the density interface below.',
+        },
+        {
+          src: vid('osbl_lif_strat_compare.mp4'),
+          poster: vid('osbl_lif_strat_compare.webp'),
+          video: true,
+          alt: 'Laser-induced fluorescence cross-sections of Langmuir turbulence in unstratified and stratified water',
+          caption: 'Cross-wind laser-induced fluorescence (LIF) sections, unstratified (left) and stratified (right), with wind toward the viewer. Counter-rotating structures appear first in the unstratified case; similar structures appear later under stratification.',
+        },
+        {
+          src: vid('osbl_les_tracer.mp4'),
+          poster: vid('osbl_les_tracer.webp'),
+          video: true,
+          alt: 'Large-eddy simulation of tracer being drawn into Langmuir cells',
+          caption: 'Reference simulation (not my work): an unstratified wave-averaged Craik–Leibovich large-eddy simulation of the transition to Langmuir turbulence, from Wagner, Pizzo, Lenain & Veron (2023), J. Fluid Mech. 976, A8.',
+        },
+      ]}
+    >
+      <p>
+        Surface waves control much of the exchange of heat, momentum, and gas
+        between the atmosphere and the ocean. When wind blows over the sea, the
+        interaction between waves and the wind-driven current produces
+        <em>Langmuir circulation</em>: counter-rotating cells that mix the upper
+        ocean more effectively than wind shear alone. Ocean models represent this
+        through the wave-averaged Craik–Leibovich equations. Wagner et al. (2023)
+        compared these equations with laboratory experiments in an
+        <em>unstratified</em> wind-drift layer; they have not yet been tested
+        against a <em>stratified</em> one.
+      </p>
+      <p>
+        In the <a href="https://scripps.ucsd.edu/soars/about" target="_blank" rel="noopener">SOARS</a>
+        wind-wave flume, I start the wind over calm, salt-stratified water and
+        follow the full sequence, from laminar wind-drift through ripple-triggered
+        instability to Langmuir turbulence. Air-side and water-side instruments are
+        synchronized, so turbulent fluxes, velocity, density, and surface signatures
+        are measured at the same place and time. Preliminary results show that
+        stratification slows mixed-layer deepening, that upwelling signatures are
+        correlated with wave slope, and that the wave-slope field is spatially
+        heterogeneous.
+      </p>
+      <p>
+        These measurements are intended as validation data for the wave-averaged
+        surface-layer model in
+        <a href="https://clima.github.io/OceananigansDocumentation/stable/" target="_blank" rel="noopener">Oceananigans</a>,
+        the ocean model developed by the
+        <a href="https://clima.caltech.edu/" target="_blank" rel="noopener">Climate Modeling Alliance</a>.
+        The next step is to compare the experiments with stratified
+        Craik–Leibovich simulations.
+      </p>
+      <p class="theme__papers">
+        <strong>Builds on:</strong>
+        <a href="https://doi.org/10.1017/jfm.2023.920" target="_blank" rel="noopener">Wagner, Pizzo, Lenain &amp; Veron (2023) <em>JFM</em></a>
+        &middot;
+        <strong>Talks:</strong> Ocean Sciences Meeting 2026, APS-DFD 2026
+      </p>
+      <p class="theme__papers">
+        <strong>With:</strong>
+        <a href="https://llenain.scrippsprofiles.ucsd.edu/" target="_blank" rel="noopener">Luc Lenain</a> (SIO),
+        <a href="https://web.uri.edu/gso/meet/nick-pizzo/" target="_blank" rel="noopener">Nick Pizzo</a> (URI),
+        <a href="https://glwagner.github.io/" target="_blank" rel="noopener">Greg Wagner</a> (MIT),
+        <a href="https://www.udel.edu/academics/colleges/ceoe/departments/smsp/faculty/fabrice-veron/" target="_blank" rel="noopener">Fabrice Veron</a> (UD)
+        &middot;
+        <strong>Lab:</strong>
+        <a href="https://airsea.ucsd.edu/" target="_blank" rel="noopener">Air-Sea Interaction Laboratory</a>
+      </p>
+    </ResearchTheme>
+
+    <ResearchTheme
+      title="Mesoscale Eddies from Along-Track Altimetry"
+      subtitle="Applied Physics Laboratory, University of Washington · 2023–2025 · NASA ROSES"
+      wide
+      columns={3}
+      figures={[
+        {
+          src: vid('eddy_filaments.mp4'),
+          poster: vid('eddy_filaments.webp'),
+          video: true,
+          alt: 'Simulated mesoscale eddy in an eddy-centered frame, precessing and shedding filaments',
+          caption: 'An eddy simulated with Jeffrey Early’s quasigeostrophic model, shown in an eddy-centered frame over ~250 days: departures from circularity, precession, and filament shedding. Animation: C.-Y. Ohh.',
+        },
+        {
+          src: vid('eddy_drifters.mp4'),
+          poster: vid('eddy_drifters.webp'),
+          video: true,
+          alt: 'Streamfunction of a simulated eddy with Lagrangian particles seeded in its core',
+          caption: 'Particles seeded in the core of an eddy simulated with Jeffrey Early’s quasigeostrophic model: most stay trapped while some leak out along the trailing edge. Animation: C.-Y. Ohh.',
+        },
+        {
+          src: vid('eddy_alongtrack.mp4'),
+          poster: vid('eddy_alongtrack.webp'),
+          video: true,
+          alt: 'A simulated eddy at full resolution, as seen by one day of satellite tracks, and over a 10-day repeat cycle',
+          caption: 'An eddy from the wave-vortex model of Early et al. (2021) at full resolution (top), as seen by one day of along-track sampling (middle), and over a full 10-day repeat cycle (bottom).',
+        },
+      ]}
+    >
+      <p>
+        Mesoscale eddies, swirling currents tens to hundreds of kilometers across,
+        carry heat, salt, and nutrients over long distances, and long-lived ones
+        such as Agulhas rings can travel thousands of kilometers. Satellite
+        altimetry measures their sea-surface height directly, but most studies use
+        <em>mapped</em> products interpolated from sparse satellite tracks. Because
+        eddy velocity comes from height gradients, that smoothing biases eddy
+        amplitude and radial structure.
+      </p>
+      <p>
+        I led development of an <strong>eddy-centric framework</strong> that
+        extracts eddy dynamics directly from along-track satellite data, without
+        the mapping step. To test it, I subsampled a numerical eddy, simulated with
+        the wave-vortex model of
+        <a href="https://doi.org/10.1017/jfm.2020.995" target="_blank" rel="noopener">Early et al. (2021)</a>,
+        along real orbit tracks. I then extended the framework to the full altimeter
+        constellation, quantifying how complementary orbits constrain eddy structure
+        and how mapped products bias eddy amplitude and radial profile. The approach
+        yields parametric eddy models built from eddy-centric statistics, and can
+        guide interpretation of the new two-dimensional SWOT altimetry.
+      </p>
+      <p>
+        I co-created
+        <a href="https://github.com/jonathanlilly/EddyLab" target="_blank" rel="noopener">EddyLab</a>,
+        an open-source toolbox for eddy analysis integrated with the
+        <a href="https://oceaneddies.org" target="_blank" rel="noopener">oceaneddies.org</a> database.
+      </p>
+      <p class="theme__papers">
+        <strong>With:</strong>
+        <a href="https://apl.uw.edu/people/profile.php?last_name=Gaube&first_name=Peter" target="_blank" rel="noopener">Peter Gaube</a> (APL-UW),
+        <a href="https://www.nwra.com/people/224/" target="_blank" rel="noopener">Jeffrey Early</a> (NWRA),
+        <a href="https://www.psi.edu/staff/profile/jonathan-lilly/" target="_blank" rel="noopener">Jonathan Lilly</a> (PSI)
+        &middot;
+        <strong>In prep:</strong> Ohh et al., <em>Geophysical Research Letters</em>
+      </p>
+    </ResearchTheme>
+
+    <ResearchTheme
+      title="Stratified Ocean Wakes"
+      subtitle="University of Southern California · 2017–2023 · ONR Subsurface Hydrodynamics"
+      figures={[
+        {
+          src: vid('wake_shadowgraph.mp4'),
+          poster: vid('wake_shadowgraph.webp'),
+          video: true,
+          alt: 'Shadowgraph of the turbulent wake behind an inclined 6:1 spheroid in stratified water',
+          caption: 'Shadowgraph of the wake behind an inclined 6:1 prolate spheroid towed through stratified water.',
+        },
+        {
+          src: fig('JFM_2024_997_A43_Fig10_vorticity_trajectory.png'),
           alt: 'Streamwise vorticity and vortex trajectory measurements',
         },
       ]}
@@ -30,8 +228,9 @@ import ResearchTheme from './ResearchTheme.astro';
         My experimental work uses a large tow tank with precisely controlled density
         stratification to study these wakes systematically. By towing scaled models
         through stably stratified water and measuring the resulting flow fields with
-        particle image velocimetry (PIV), I have mapped how wake structure transitions
-        across the Reynolds number and Froude number parameter space.
+        particle image velocimetry (PIV), I study how wake structure changes across
+        the Reynolds number and Froude number parameter space, and how coherent
+        structures shed by inclined bodies make the wake asymmetric.
       </p>
       <p class="theme__papers">
         <strong>Related:</strong>
@@ -42,14 +241,15 @@ import ResearchTheme from './ResearchTheme.astro';
 
     <ResearchTheme
       title="Data-Driven Flow Identification"
+      subtitle="University of Southern California · 2017–2023"
       reverse
       figures={[
         {
-          src: `${import.meta.env.BASE_URL}images/figures/PRF_2022_024801_Fig6_snapshots_DMD_modes.png`,
+          src: fig('PRF_2022_024801_Fig6_snapshots_DMD_modes.png'),
           alt: 'DMD mode comparison between simulation and experiment',
         },
         {
-          src: `${import.meta.env.BASE_URL}images/figures/PRF_2022_024801_Fig13_TDMD_example.png`,
+          src: fig('PRF_2022_024801_Fig13_TDMD_example.png'),
           alt: 'Time-resolved dynamic mode decomposition analysis',
         },
       ]}
@@ -77,24 +277,65 @@ import ResearchTheme from './ResearchTheme.astro';
         <a href="https://doi.org/10.1103/PhysRevFluids.7.033803" target="_blank" rel="noopener">Chinta, Ohh et al. (2022) <em>PRF</em></a>
       </p>
     </ResearchTheme>
-
-    <ResearchTheme
-      title="Air-Sea Interaction"
-      figures={[]}
-    >
-      <div class="todo">
-        <span class="todo__file">src/components/Research.astro</span>
-        <p class="todo__text">
-          Describe your current postdoctoral research with Luc Lenain in the
-          Air-Sea Interaction Laboratory. Topics may include: surface wave
-          dynamics, air-sea fluxes, upper ocean turbulence, wave breaking,
-          remote sensing, or instrumentation. Add figures when available.
-        </p>
-      </div>
-      <p class="theme__papers">
-        <strong>Lab:</strong>
-        <a href="https://airsea.ucsd.edu/" target="_blank" rel="noopener">Air-Sea Interaction Laboratory</a>
-      </p>
-    </ResearchTheme>
   </div>
 </section>
+
+<style>
+  .research__intro {
+    font-size: 1.05rem;
+    max-width: 52rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .journey {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 0 3rem;
+    padding: 0;
+  }
+
+  .journey__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.9rem 1rem;
+    border-top: 3px solid var(--color-primary);
+    background: var(--color-section-alt);
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  .journey__item:last-child {
+    border-top-color: var(--color-accent);
+  }
+
+  .journey__when {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--color-subtle);
+  }
+
+  .journey__where {
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .journey__what {
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  .journey__scale {
+    font-size: 0.8rem;
+    color: var(--color-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 768px) {
+    .journey {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+import profile from '../data/profile.json';
+
+const tools = [
+  {
+    name: 'EddyLab',
+    href: 'https://github.com/jonathanlilly/EddyLab',
+    role: 'Co-creator',
+    description:
+      'MATLAB functions for working with coherent ocean eddies, integrated with the oceaneddies.org database. Hosted by Jonathan Lilly.',
+  },
+];
+---
+
+<section class="software" id="software">
+  <div class="container">
+    <h2>Software &amp; Code</h2>
+
+    <ul class="tool-list">
+      {tools.map((t) => (
+        <li class="tool">
+          <p class="tool__name">
+            <a href={t.href} target="_blank" rel="noopener">{t.name}</a>
+            <span class="tool__role">{t.role}</span>
+          </p>
+          <p class="tool__desc">{t.description}</p>
+        </li>
+      ))}
+    </ul>
+
+    <p class="software__more">
+      More of my code is on
+      <a href={profile.links.github} target="_blank" rel="noopener">GitHub</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .tool-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+  }
+
+  .tool {
+    padding: 1rem 0;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .tool__name {
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .tool__role {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-subtle);
+    margin-left: 0.5rem;
+  }
+
+  .tool__desc {
+    font-size: 0.95rem;
+  }
+
+  .software__more {
+    font-size: 0.95rem;
+    color: var(--color-subtle);
+  }
+</style>
