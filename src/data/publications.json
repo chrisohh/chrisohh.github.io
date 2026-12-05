@@ -108,7 +108,8 @@
     ],
     "year": 2026,
     "venue": "Ocean Sciences Meeting",
-    "location": "Glasgow, Scotland"
+    "location": "Glasgow, Scotland",
+    "abstract": "https://agu.confex.com/agu/osm26/meetingapp.cgi/Paper/2041096"
   },
   {
     "type": "conference-presentation",
@@ -121,7 +122,8 @@
     ],
     "year": 2024,
     "venue": "77th Annual Meeting of the APS Division of Fluid Dynamics",
-    "location": "Salt Lake City, UT"
+    "location": "Salt Lake City, UT",
+    "abstract": "https://meetings-archive.aps.org/dfd/2024/j28/5"
   },
   {
     "type": "conference-presentation",
@@ -147,7 +149,8 @@
     "year": 2023,
     "venue": "76th Annual Meeting of the APS Division of Fluid Dynamics",
     "location": "Washington, DC",
-    "format": "Oral"
+    "format": "Oral",
+    "abstract": "https://meetings-archive.aps.org/dfd/2023/x28/9"
   },
   {
     "type": "conference-presentation",
@@ -172,7 +175,8 @@
     "year": 2022,
     "venue": "75th Annual Meeting of the APS Division of Fluid Dynamics",
     "location": "Indianapolis, IN",
-    "format": "Oral"
+    "format": "Oral",
+    "abstract": "https://meetings-archive.aps.org/dfd/2022/z33/9"
   },
   {
     "type": "conference-presentation",
@@ -183,7 +187,8 @@
     ],
     "year": 2021,
     "venue": "74th Annual Meeting of the APS Division of Fluid Dynamics",
-    "location": "Phoenix, AZ"
+    "location": "Phoenix, AZ",
+    "abstract": "https://meetings-archive.aps.org/dfd/2021/e30/6"
   },
   {
     "type": "conference-presentation",
@@ -204,7 +209,8 @@
     "notes": [
       "Poster Award (Second Place)"
     ],
-    "url": "https://viterbischool.usc.edu/news/2022/02/usc-viterbi-students-win-poster-award-at-top-fluid-dynamics-conference/"
+    "url": "https://viterbischool.usc.edu/news/2022/02/usc-viterbi-students-win-poster-award-at-top-fluid-dynamics-conference/",
+    "abstract": "https://meetings-archive.aps.org/dfd/2021/n01/7"
   },
   {
     "type": "conference-presentation",
@@ -228,7 +234,8 @@
     ],
     "year": 2020,
     "venue": "73rd Annual Meeting of the APS Division of Fluid Dynamics",
-    "location": "Virtual"
+    "location": "Virtual",
+    "abstract": "https://meetings-archive.aps.org/dfd/2020/u05/21"
   },
   {
     "type": "conference-presentation",
@@ -240,7 +247,8 @@
     ],
     "year": 2020,
     "venue": "73rd Annual Meeting of the APS Division of Fluid Dynamics",
-    "location": "Virtual"
+    "location": "Virtual",
+    "abstract": "https://meetings-archive.aps.org/dfd/2020/u05/4"
   },
   {
     "type": "conference-presentation",
@@ -252,7 +260,8 @@
     "year": 2019,
     "venue": "72nd Annual Meeting of the APS Division of Fluid Dynamics",
     "location": "Seattle, WA",
-    "format": "Oral"
+    "format": "Oral",
+    "abstract": "https://meetings-archive.aps.org/dfd/2019/q39/6"
   },
   {
     "type": "conference-presentation",
@@ -265,7 +274,8 @@
     ],
     "year": 2018,
     "venue": "71st Annual Meeting of the APS Division of Fluid Dynamics",
-    "location": "Atlanta, GA"
+    "location": "Atlanta, GA",
+    "abstract": "https://meetings-archive.aps.org/dfd/2018/g35/6"
   },
   {
     "type": "conference-presentation",
@@ -293,13 +303,13 @@
     ],
     "year": 2016,
     "venue": "69th Annual Meeting of the APS Division of Fluid Dynamics",
-    "url": "https://archive.aps.org/dfd/2016/h19/3/",
     "pdf": "pubs/Ohh_et_al_2016_APS_DFD_Abstract_001142.pdf",
     "format": "Oral",
     "location": "Portland, OR",
     "notes": [
       "Abstract submitted 29 Jul 2016 (per PDF)."
-    ]
+    ],
+    "abstract": "https://meetings-archive.aps.org/dfd/2016/h19/3"
   },
   {
     "type": "conference-presentation",

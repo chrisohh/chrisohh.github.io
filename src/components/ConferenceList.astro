@@ -17,9 +17,6 @@ function getBadges(pub: any): { label: string; cssClass: string }[] {
   return badges;
 }
 
-function urlLabel(url: string): string {
-  return url.includes('archive.aps.org') ? 'Abstract' : 'Award news';
-}
 ---
 
 <ol class="pub-list">
@@ -33,14 +30,19 @@ function urlLabel(url: string): string {
         {` (${pub.year})`}
         {pub.format && ` · ${pub.format}`}
       </p>
-      {(getBadges(pub).length > 0 || pub.url || pub.pdf) && (
+      {(getBadges(pub).length > 0 || pub.abstract || pub.url || pub.pdf) && (
         <div class="pub-item__meta">
           {getBadges(pub).map((b) => (
             <span class={`badge ${b.cssClass}`}>{b.label}</span>
           ))}
+          {pub.abstract && (
+            <a href={pub.abstract} target="_blank" rel="noopener" class="pub-item__link">
+              Abstract
+            </a>
+          )}
           {pub.url && (
             <a href={pub.url} target="_blank" rel="noopener" class="pub-item__link">
-              {urlLabel(pub.url)}
+              Award news
             </a>
           )}
           {pub.pdf && (

@@ -16,6 +16,24 @@ const { title, description } = Astro.props;
     <meta name="google-site-verification" content="UD5UHB_RUvpSe4bmtgsz3uZMu4EMt7_sY9X2FyA1cFM" />
     <title>{title}</title>
 
+    <!-- Site name shown by search engines (otherwise Google labels it "GitHub") -->
+    <link rel="canonical" href="https://chrisohh.github.io/" />
+    <meta property="og:site_name" content="Chan-Ye (Chris) Ohh" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://chrisohh.github.io/" />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'Chan-Ye (Chris) Ohh',
+        alternateName: ['Chris Ohh', 'Chan-Ye Ohh'],
+        url: 'https://chrisohh.github.io/',
+      })}
+    />
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
