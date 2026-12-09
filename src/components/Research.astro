@@ -18,7 +18,7 @@ const journey = [
   {
     when: '2023–2025',
     where: 'APL-UW · Postdoc',
-    what: 'Mesoscale eddies from sparse satellite observations',
+    what: 'Mesoscale eddies from along-track satellite altimetry',
   },
   {
     when: '2025–present',
@@ -134,7 +134,7 @@ const journey = [
     </ResearchTheme>
 
     <ResearchTheme
-      title="Mesoscale Eddies from Sparse Satellite Observations"
+      title="Mesoscale Eddies from Along-Track Satellite Altimetry"
       subtitle="Applied Physics Laboratory, University of Washington · 2023–2025 · NASA ROSES"
       wide
       figures={[
@@ -163,9 +163,11 @@ const journey = [
       ]}
     >
       <p>
-        Mesoscale eddies carry heat, salt, and nutrients over long distances, but
-        satellite altimeters observe them only along sparse, irregular ground tracks.
-        Most studies rely on <em>mapped</em> products interpolated between tracks,
+        Mesoscale eddies carry heat, salt, and nutrients over long distances.
+        Satellite altimeters measure their sea-surface height at high resolution
+        along each ground track, but the tracks are widely spaced and revisited only
+        every 10 days or more. Most studies rely on <em>mapped</em> products
+        interpolated between tracks,
         whose effect on individual eddies is difficult to quantify.
       </p>
       <p>
@@ -201,6 +203,12 @@ const journey = [
       wide
       colTemplate="2fr 3fr"
       figures={[
+        {
+          src: fig('wake_schematic_stratified.webp'),
+          span: true,
+          alt: 'Schematic of a submarine wake in a linearly stratified fluid, showing wake vortices, turbulence, internal waves, and pancake eddies, next to a linear density profile',
+          caption: 'A body moving through a linearly stratified fluid leaves behind wake vortices, turbulence, and internal waves; at late times the wake collapses into flat "pancake" eddies.',
+        },
         {
           src: vid('wake_shadowgraph.mp4'),
           poster: vid('wake_shadowgraph.webp'),
